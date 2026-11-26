@@ -73,7 +73,7 @@ test "smoke/tokenizer/attribute" {
       StartTag(
         name="div",
         attrs=[{ name: "class", value: "foo", }],
-        self_closing=false
+        self_closing=false,
       ),
       EOF,
     ],
@@ -96,7 +96,7 @@ test "smoke/tokenizer/doctype" {
         name=Some("html"),
         public_id=None,
         system_id=None,
-        force_quirks=false
+        force_quirks=false,
       ),
       EOF,
     ],

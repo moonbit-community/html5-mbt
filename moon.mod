@@ -1,9 +1,9 @@
 name = "moonbit-community/html"
 
-version = "0.2.4"
+version = "0.2.5"
 
 import {
-  "moonbitlang/x@0.5.7",
+  "moonbitlang/x@0.5.9",
 }
 
 readme = "README.md"

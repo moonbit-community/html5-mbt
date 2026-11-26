@@ -14,13 +14,14 @@
 
 ///|
 /// HTML5 Token types per WHATWG spec
+#derive(Debug, Eq)
 pub(all) enum Token {
   /// DOCTYPE token: <!DOCTYPE name PUBLIC "public" "system">
   DOCTYPE(
     name~ : String?,
     public_id~ : String?,
     system_id~ : String?,
-    force_quirks~ : Bool
+    force_quirks~ : Bool,
   )
   /// Start tag: <tagname attr="value">
   StartTag(name~ : String, attrs~ : Array[Attribute], self_closing~ : Bool)
@@ -34,25 +35,28 @@ pub(all) enum Token {
   ProcessingInstruction(target~ : String, data~ : String)
   /// End of file marker
   EOF
-} derive(Debug, Eq)
+}
 
 ///|
 /// Document quirks mode (WHATWG 3.1.4)
+#derive(Debug, Eq)
 pub(all) enum QuirksMode {
   NoQuirks
   Quirks
   LimitedQuirks
-} derive(Debug, Eq)
+}
 
 ///|
 /// Attribute in a start/end tag
+#derive(Debug, Eq)
 pub(all) struct Attribute {
   name : String
   value : String
-} derive(Debug, Eq)
+}
 
 ///|
 /// WHATWG tokenizer states
+#derive(Debug, Eq)
 enum State {
   // ===== Data states (5) =====
   Data
@@ -160,18 +164,20 @@ enum State {
   HexadecimalCharacterReference
   DecimalCharacterReference
   NumericCharacterReferenceEnd
-} derive(Debug, Eq)
+}
 
 ///|
 /// Source position for error reporting
+#derive(Debug, Eq)
 pub struct SourcePosition {
   line : Int32
   column : Int32
   offset : Int32
-} derive(Debug, Eq)
+}
 
 ///|
 /// WHATWG HTML5 Parse Errors (49 types per specification)
+#derive(Debug, Eq)
 pub(all) enum ParseErrorCode {
   // ===== Comment errors (5) =====
   AbruptClosingOfEmptyComment
@@ -240,22 +246,24 @@ pub(all) enum ParseErrorCode {
   EofInScriptHtmlCommentLikeText
   NoncharacterInInputStream
   SurrogateInInputStream
-} derive(Debug, Eq)
+}
 
 ///|
 /// A parse error with location
+#derive(Debug, Eq)
 pub struct ParseError {
   code : ParseErrorCode
   position : SourcePosition
-} derive(Debug, Eq)
+}
 
 ///|
 /// Namespace for HTML, SVG, MathML
+#derive(Debug, Eq)
 pub(all) enum Namespace {
   HTML
   SVG
   MathML
-} derive(Debug, Eq)
+}
 
 ///|
 pub impl Show for Token with fn output(self, logger) {

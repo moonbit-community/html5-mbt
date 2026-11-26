@@ -19,6 +19,7 @@ pub const NO_NODE : Int32 = -1
 
 ///|
 /// DOM Element node
+#derive(Debug, Eq)
 pub struct Element {
   tag_name : String
   ns : Namespace
@@ -30,7 +31,7 @@ pub struct Element {
   is_mathml_text_integration_point : Bool
   // Template content (node ID of DocumentFragment, or NO_NODE)
   mut template_content : Int32
-} derive(Debug, Eq)
+}
 
 ///|
 /// Create a new Element
@@ -53,6 +54,7 @@ pub fn Element::new(
 
 ///|
 /// DOM Node - sum type for all node kinds
+#derive(Debug, Eq)
 pub enum Node {
   ElementNode(Element)
   TextNode(String)
@@ -61,10 +63,11 @@ pub enum Node {
   DocumentTypeNode(name~ : String, public_id~ : String, system_id~ : String)
   DocumentNode(children~ : Array[Int32])
   DocumentFragmentNode(children~ : Array[Int32])
-} derive(Debug, Eq)
+}
 
 ///|
 /// The complete document owns all nodes in a flat array
+#derive(Debug, Eq)
 pub struct Document {
   nodes : Array[Node]
   parents : Array[Int32]
@@ -76,7 +79,7 @@ pub struct Document {
   mut quirks_mode : QuirksMode
   // Scripting mode used while parsing, needed for noscript serialization.
   mut scripting_enabled : Bool
-} derive(Debug, Eq)
+}
 
 ///|
 pub impl Show for Element with fn output(self, logger) {

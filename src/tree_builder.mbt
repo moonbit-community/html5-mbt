@@ -55,7 +55,7 @@ enum FormattingEntry {
   Element(
     node_id~ : Int32,
     tag_name~ : String,
-    attributes~ : Array[(String, String)]
+    attributes~ : Array[(String, String)],
   )
 }
 

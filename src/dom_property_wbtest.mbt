@@ -93,9 +93,10 @@ impl @qc.Arbitrary for Document with fn arbitrary(size, rs) {
 }
 
 ///|
+#derive(Debug)
 struct HtmlCase {
   html : String
-} derive(Debug)
+}
 
 ///|
 /// Generate weird-ish HTML by taking a serialized DOM as a base and then
