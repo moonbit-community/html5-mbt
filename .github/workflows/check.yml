@@ -44,7 +44,7 @@ jobs:
 
       - name: conformance generation
         run: |
-          python3 scripts/generate_conformance_tests.py --check
+          moon run scripts/generate_conformance_tests.mbtx -- --check
 
       - name: moon test
         run: |
